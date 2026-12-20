@@ -1,0 +1,9 @@
+#!/bin/bash
+# 安装前确认 Docker 可用；PanWatch 以容器方式运行。
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "未检测到 Docker，无法安装 PanWatch。请先在飞牛应用中心启用 Docker。" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+  exit 1
+fi
+
+exit 0

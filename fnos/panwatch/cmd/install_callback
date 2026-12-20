@@ -1,0 +1,7 @@
+#!/bin/bash
+# 初始化持久化目录。镜像在应用中心启动 Compose 时自动拉取，避免安装阶段长时间阻塞。
+
+VAR_DIR="${TRIM_PKGVAR:-/var/apps/panwatch/var}"
+mkdir -p "$VAR_DIR/playwright" 2>/dev/null || true
+
+exit 0

@@ -1,0 +1,15 @@
+#!/bin/bash
+# 配置变更前校验端口，避免写入非法值。
+
+port="${wizard_port:-}"
+if ! printf '%s' "$port" | grep -Eq '^[0-9]+$'; then
+  echo "Web 端口必须是数字。" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+  exit 1
+fi
+
+if [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
+  echo "Web 端口必须在 1-65535 之间。" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+  exit 1
+fi
+
+exit 0

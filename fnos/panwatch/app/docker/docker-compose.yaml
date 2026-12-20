@@ -1,0 +1,18 @@
+services:
+  panwatch:
+    image: sunxiao0721/panwatch:0.26.1
+    container_name: panwatch-fnos
+    restart: unless-stopped
+    environment:
+      TZ: "${TRIM_SYS_TIMEZONE:-Asia/Shanghai}"
+      DATA_DIR: "/app/data"
+      DOCKER: "1"
+      UPDATE_CHECK_DISABLE: "1"
+      # 1 = 跳过 K 线截图浏览器；首次启动不再联网下载 Chromium。
+      PLAYWRIGHT_SKIP_BROWSER_INSTALL: "${wizard_skip_browser:-0}"
+    ports:
+      # 宿主机端口与 manifest.service_port 保持一致，容器内固定 8000。
+      - "${wizard_port:-8000}:8000"
+    volumes:
+      # TRIM_PKGVAR 指向 /vol*/@appdata/panwatch；回退路径用于旧版系统。
+      - "${TRIM_PKGVAR:-/var/apps/panwatch/var}:/app/data"

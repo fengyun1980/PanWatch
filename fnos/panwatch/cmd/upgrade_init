@@ -1,0 +1,4 @@
+#!/bin/bash
+# PanWatch 启动时会自动执行 SQLite 迁移并创建备份，升级前无需额外处理。
+
+exit 0
