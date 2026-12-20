@@ -1,0 +1,22 @@
+appname               = panwatch
+version               = 0.26.1
+display_name          = PanWatch
+desc                  = 自托管 AI 股票监控与投资研究：持仓、行情、价格提醒、模拟盘与多智能体深度分析。
+platform              = all
+source                = thirdparty
+
+maintainer            = TNT-Likely
+maintainer_url        = https://github.com/TNT-Likely/PanWatch
+distributor           = TNT-Likely
+distributor_url       = https://github.com/TNT-Likely/PanWatch
+
+os_min_version        = 1.2.1200
+
+service_port          = ${wizard_port}
+checkport             = true
+ctl_stop              = true
+
+desktop_uidir         = ui
+desktop_applaunchname = panwatch.main
+
+disable_authorization_path = true

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Docker 应用的容器生命周期由飞牛应用中心管理，这里只提供运行状态探测。
+
+CONTAINER_NAME="panwatch-fnos"
+COMPOSE_FILE="${TRIM_APPDEST:-/var/apps/panwatch/target}/docker/docker-compose.yaml"
+
+case "${1:-}" in
+  start|stop)
+    exit 0
+    ;;
+  status)
+    if docker inspect -f '{{.State.Running}}' "$CONTAINER_NAME" 2>/dev/null | grep -q '^true$'; then
+      exit 0
+    fi
+    if [ -f "$COMPOSE_FILE" ] && docker compose -p panwatch -f "$COMPOSE_FILE" ps --status running --services 2>/dev/null | grep -qx 'panwatch'; then
+      exit 0
+    fi
+    exit 3
+    ;;
+  *)
+    exit 1
+    ;;
+esac

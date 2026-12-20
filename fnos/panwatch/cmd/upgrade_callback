@@ -1,0 +1,4 @@
+#!/bin/bash
+# 用户数据保留在 TRIM_PKGVAR，升级只替换应用文件。
+
+exit 0
